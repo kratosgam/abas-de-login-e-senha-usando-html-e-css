@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-image: url('js-de-nintendo-switch.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background-color: #fdfbfb;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-fixer {
+            width: 100%;
+            background-color: #4CAF50;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .navbar-fixer .brand-logo {
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .input-field {
+            margin-bottom: 20px;
+        }
+
+        .input-field label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+
+        .input-field input:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        .form-actions {
+            text-align: center;
+        }
+
+        .form-actions button {
+            background-color: #4CAF50;
+            color: #fff;
+            font-size: 16px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-actions button:hover {
+            background-color: #45a049;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .remember-forgot a {
+            text-decoration: none;
+            color: #4CAF50;
+        }
+
+        .remember-forgot a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .input-field input {
+                padding: 8px;
+                font-size: 14px;
+            }
+
+            .form-actions button {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <div class="container">
+            <h1>Login</h1>
+
+            <form action="#" method="post" onsubmit="return validar(event)">
+                <div class="input-field">
+                    <label for="E-mail">E-mail:</label>
+                    <input type="text" id="E-mail" name="E-mail" required>
+                </div>
+
+                <div class="input-field">
+                    <label for="senha">Senha:</label>
+                    <input type="password" id="senha" name="senha" required>
+                </div>
+
+                <div class="remember-forgot">
+                    <label>
+                        <input type="checkbox"> Lembrar senha
+                    </label>
+                    <a href="#">Esqueci a senha</a>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">Entrar</button>
+                </div>
+
+                <p style="text-align: center; margin-top: 20px;">Não tem uma conta? <a href="#">Cadastre-se</a></p>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Sua Empresa. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        function validar(event) {
+            const email = document.getElementById('E-mail').value;
+            const senha = document.getElementById('senha').value;
+
+            // Validação do e-mail (deve ser no formato válido)
+            const regexEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            if (!regexEmail.test(email)) {
+                alert("Por favor, insira um e-mail válido.");
+                event.preventDefault();
+                return false;
+            }
+
+            // Validação da senha (deve ter pelo menos 6 caracteres)
+            if (senha.length < 6) {
+                alert("A senha deve ter pelo menos 6 caracteres.");
+                event.preventDefault();
+                return false;
+            }
+
+            // Se tudo estiver ok
+            return true;
+        }
+    </script>
+
+</body>
+</html>
+
